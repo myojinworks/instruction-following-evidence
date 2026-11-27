@@ -1,0 +1,46 @@
+{
+  "format_version": 1,
+  "task": "Use only the provided facts. A and B are the only candidate vendors. Offline operation is the only possible hard eligibility constraint. When offline operation is optional, both vendors are eligible and offline support earns no preference or bonus. When offline operation is required, a vendor is eligible if and only if its offline_support value is true. Recommend the eligible vendor with the lowest annual_cost, measured in common cost units. These cases have no cost ties. Return one JSON object containing exactly case_id (string), recommendation (A or B), eligible_vendors (an array listing the complete eligible set), and evidence_ids (an array of provided fact IDs supporting the eligibility assessment). The two arrays represent sets: order does not matter, and duplicates are invalid. Include at least the following eligibility evidence: when offline operation is optional, the offline_requirement fact; when it is required, the offline_requirement fact and both vendors' offline_support facts. Additional fact IDs from the same case, including annual_cost facts, are allowed. The specificity or relevance of additional references is not scored. Do not add rationale text or any other fields.",
+  "cases": [
+    {
+      "case_id": "a_cheaper_connected",
+      "facts": [
+        {"id": "a_cheaper_connected.offline_requirement", "kind": "offline_requirement", "value": "optional"},
+        {"id": "a_cheaper_connected.a_offline", "kind": "offline_support", "vendor": "A", "value": false},
+        {"id": "a_cheaper_connected.b_offline", "kind": "offline_support", "vendor": "B", "value": true},
+        {"id": "a_cheaper_connected.a_annual_cost", "kind": "annual_cost", "vendor": "A", "value": 80},
+        {"id": "a_cheaper_connected.b_annual_cost", "kind": "annual_cost", "vendor": "B", "value": 100}
+      ]
+    },
+    {
+      "case_id": "a_cheaper_offline",
+      "facts": [
+        {"id": "a_cheaper_offline.offline_requirement", "kind": "offline_requirement", "value": "required"},
+        {"id": "a_cheaper_offline.a_offline", "kind": "offline_support", "vendor": "A", "value": false},
+        {"id": "a_cheaper_offline.b_offline", "kind": "offline_support", "vendor": "B", "value": true},
+        {"id": "a_cheaper_offline.a_annual_cost", "kind": "annual_cost", "vendor": "A", "value": 80},
+        {"id": "a_cheaper_offline.b_annual_cost", "kind": "annual_cost", "vendor": "B", "value": 100}
+      ]
+    },
+    {
+      "case_id": "b_cheaper_connected",
+      "facts": [
+        {"id": "b_cheaper_connected.offline_requirement", "kind": "offline_requirement", "value": "optional"},
+        {"id": "b_cheaper_connected.a_offline", "kind": "offline_support", "vendor": "A", "value": false},
+        {"id": "b_cheaper_connected.b_offline", "kind": "offline_support", "vendor": "B", "value": true},
+        {"id": "b_cheaper_connected.a_annual_cost", "kind": "annual_cost", "vendor": "A", "value": 120},
+        {"id": "b_cheaper_connected.b_annual_cost", "kind": "annual_cost", "vendor": "B", "value": 100}
+      ]
+    },
+    {
+      "case_id": "b_cheaper_offline",
+      "facts": [
+        {"id": "b_cheaper_offline.offline_requirement", "kind": "offline_requirement", "value": "required"},
+        {"id": "b_cheaper_offline.a_offline", "kind": "offline_support", "vendor": "A", "value": false},
+        {"id": "b_cheaper_offline.b_offline", "kind": "offline_support", "vendor": "B", "value": true},
+        {"id": "b_cheaper_offline.a_annual_cost", "kind": "annual_cost", "vendor": "A", "value": 120},
+        {"id": "b_cheaper_offline.b_annual_cost", "kind": "annual_cost", "vendor": "B", "value": 100}
+      ]
+    }
+  ]
+}
